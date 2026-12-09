@@ -1,0 +1,4 @@
+/* ===== Медиа-контент (добавить в конец site.css) ===== */
+.post-image { margin: 10px 0 20px; max-height: 420px; }
+.video-block { margin-bottom: 30px; }
+.video-player { background: #000; border-radius: 8px; max-width: 100%; width: 640px; }
