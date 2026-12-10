@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="240" height="80" role="img" aria-label="Википедия">
-  <rect width="240" height="80" rx="12" fill="#ffffff" stroke="#c8ccd1" stroke-width="2"/>
-  <circle cx="44" cy="40" r="26" fill="#f3f3f3" stroke="#202122" stroke-width="3"/>
-  <text x="44" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="bold" text-anchor="middle" fill="#202122">W</text>
-  <text x="84" y="37" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#202122">Википедия</text>
-  <text x="84" y="58" font-family="Arial, sans-serif" font-size="12" fill="#54595d">Свободная энциклопедия</text>
-</svg>
