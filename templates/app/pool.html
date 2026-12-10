@@ -1,0 +1,90 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<h2>{{ title }}</h2>
+
+{% if form != None %}
+
+<p>Помогите сделать сайт «Мир кофе» лучше: ответьте на несколько вопросов.</p>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+
+    {% for field in form %}
+    <div class="form-group">
+        <label {% if field.name != 'rating' and field.name != 'sections' %}for="{{ field.id_for_label }}"{% endif %}>{{ field.label }}</label>
+        {% if field.name == 'rating' or field.name == 'sections' %}
+        <div>{{ field }}</div>
+        {% else %}
+        {{ field }}
+        {% endif %}
+        {% for error in field.errors %}
+        <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+    <button type="submit" id="submit_btn" class="btn btn-coffee">Отправить отзыв</button>
+</form>
+
+{% else %}
+
+<div class="alert alert-success">
+    <strong>Спасибо за отзыв, {{ data.name }}!</strong> Ваше мнение очень важно для нас.
+</div>
+
+<h3>Вы сообщили нам:</h3>
+<ul>
+    <li>Имя: {{ data.name }}</li>
+    <li>E-mail: {{ data.email }}</li>
+    <li>Возраст: {{ data.age }}</li>
+    <li>Общая оценка сайта: {{ data.rating }}</li>
+    <li>Частота посещений: {{ data.frequency }}</li>
+    <li>Понравившиеся разделы: {{ data.sections }}</li>
+    <li>Подписка на новости: {{ data.subscribe }}</li>
+    <li>Пожелания: {{ data.message }}</li>
+</ul>
+
+<p><a href="{% url 'pool' %}">Оставить ещё один отзыв</a></p>
+
+{% endif %}
+
+<script>
+    // Цвета эффектов
+    var BTN_HOVER_COLOR = 'yellow';      // цвет надписи на кнопке при наведении
+    var FIELD_FOCUS_BG  = '#fff3b0';     // фон выбранного поля ввода
+
+    // --- кнопка отправки: цвет текста при наведении курсора ---
+    function btn_mouseover() {
+        $('#submit_btn').css('color', BTN_HOVER_COLOR);
+    }
+    function btn_mouseout() {
+        $('#submit_btn').css('color', '');   // возврат к исходному цвету
+    }
+
+    // --- поля ввода: цвет фона при выборе ---
+    function field_focus() {
+        $(this).css('background-color', FIELD_FOCUS_BG);
+    }
+    function field_blur() {
+        $(this).css('background-color', ''); // возврат к исходному фону
+    }
+
+    // назначение обработчиков по id элементов (id_имя поля формы)
+    $('#submit_btn').mouseover(btn_mouseover);
+    $('#submit_btn').mouseout(btn_mouseout);
+
+    $('#id_name').focus(field_focus);
+    $('#id_name').blur(field_blur);
+    $('#id_email').focus(field_focus);
+    $('#id_email').blur(field_blur);
+    $('#id_age').focus(field_focus);
+    $('#id_age').blur(field_blur);
+    $('#id_frequency').focus(field_focus);
+    $('#id_frequency').blur(field_blur);
+    $('#id_message').focus(field_focus);
+    $('#id_message').blur(field_blur);
+</script>
+
+{% endblock %}
