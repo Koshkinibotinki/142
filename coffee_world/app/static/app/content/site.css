@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Мир кофе — стили сайта (поверх Bootstrap 3)
+   Палитра: тёмно-коричневый #4a2c17, золотой #e0a458, кремовый #fffaf2
+   ========================================================================== */
+
+/* ---------- Общие стили, тексты ---------- */
+body {
+    background-color: #f3e3cf;
+    color: #2b190d;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.6;
+    padding-top: 60px;      /* высота фиксированной шапки, чтобы она не перекрывала содержимое */
+    padding-bottom: 20px;
+}
+
+.body-content {
+    background-color: #fffaf2;
+    border: 2px solid #d9bf9f;
+    border-radius: 8px;
+    margin-top: 15px;
+    padding: 10px 30px 20px 30px;
+}
+
+p { max-width: 70em; }
+
+/* ---------- Заголовки ---------- */
+h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; color: #4a2c17; }
+h2 {
+    border-bottom: 3px solid #e0a458;
+    color: #6b3a1e;
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+/* ---------- Меню сайта ---------- */
+.navbar-inverse { background-color: #4a2c17; border-color: #2e1a0c; }
+.navbar-inverse .navbar-nav > li > a {
+    color: #fffaf2;
+    font-size: 13px;
+    font-weight: 600;
+    padding-left: 7px;
+    padding-right: 7px;
+}
+/* планшеты: ещё компактнее, чтобы меню помещалось в одну строку */
+@media (min-width: 768px) and (max-width: 991px) {
+    .navbar-inverse .navbar-nav > li > a { font-size: 12px; padding-left: 5px; padding-right: 5px; }
+    .navbar-inverse .navbar-brand { padding-left: 8px; padding-right: 8px; }
+    .navbar-inverse .navbar-brand.navbar-brand { font-size: 12px; }
+}
+.navbar-inverse .navbar-nav > li > a:hover,
+.navbar-inverse .navbar-nav > li > a:focus { background-color: #e0a458; color: #2e1a0c; }
+.navbar-inverse .navbar-nav > .active > a,
+.navbar-inverse .navbar-nav > .active > a:hover,
+.navbar-inverse .navbar-nav > .active > a:focus { background-color: #2e1a0c; color: #e0a458; }
+.navbar-inverse .navbar-brand { color: #fffaf2; }
+.navbar-inverse .navbar-brand:hover { color: #e0a458; }
+.navbar-inverse .navbar-toggle { border-color: #e0a458; }
+.navbar-inverse .navbar-toggle:hover, .navbar-inverse .navbar-toggle:focus { background-color: #6b3a1e; }
+.navbar-inverse .navbar-toggle .icon-bar { background-color: #e0a458; }
+
+/* логотип в шапке: клик по нему ведёт на главную */
+.navbar-brand { padding: 5px 15px; }
+.navbar-brand img { border: none; border-radius: 10px; height: 40px; width: 40px; }
+
+/* ---------- Гиперссылки ---------- */
+a { color: #a85f28; }
+a:hover, a:focus { color: #4a2c17; text-decoration: underline; }
+.navbar a:hover, .navbar a:focus, .btn:hover, .btn:focus { text-decoration: none; }
+
+/* ---------- Изображения ---------- */
+img { max-width: 100%; }
+.pic-right, .pic-left {
+    border: 4px solid #4a2c17;
+    border-radius: 8px;
+    width: 300px;
+}
+.pic-right { float: right; margin: 5px 0 15px 25px; }
+.pic-left  { float: left;  margin: 5px 25px 15px 0; }
+.clear { clear: both; }
+.post-image { border-radius: 8px; margin: 10px 0 20px; max-height: 420px; }
+
+/* ---------- Цитаты ---------- */
+blockquote {
+    background-color: #f3e3cf;
+    border-left: 6px solid #6b3a1e;
+    font-size: 17px;
+    font-style: italic;
+}
+
+/* ---------- Кнопки ---------- */
+.btn-coffee { background-color: #a85f28; border-color: #8f4f20; color: #fffaf2; }
+.btn-coffee:hover, .btn-coffee:focus { background-color: #4a2c17; border-color: #2e1a0c; color: #e0a458; }
+
+/* ---------- Таблицы ---------- */
+.table > thead > tr > th { background-color: #4a2c17; color: #fffaf2; }
+.table-striped > tbody > tr:nth-of-type(odd) { background-color: #f6ead9; }
+
+/* ---------- Карусель на главной ---------- */
+.carousel { border-radius: 8px; margin-bottom: 20px; margin-top: 10px; overflow: hidden; }
+.carousel-inner img { border-radius: 0; width: 100%; }
+.carousel-caption { left: 6%; right: 50%; text-align: left; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.carousel-caption p { font-size: 22px; }
+
+/* ---------- Блог ---------- */
+.blog-card { margin-bottom: 20px; }
+.blog-date { color: #8a6a4f; font-style: italic; }
+
+/* ---------- Комментарии ---------- */
+.comment {
+    background-color: #f6ead9;
+    border-left: 5px solid #e0a458;
+    border-radius: 6px;
+    margin: 15px 0;
+    padding: 10px 15px;
+}
+.comment-author { color: #4a2c17; display: inline-block; font-weight: bold; margin: 0 10px 0 0; }
+.comment-date { color: #8a6a4f; font-size: 13px; }
+
+/* ---------- Полезные ресурсы ---------- */
+.link-card { align-items: center; display: flex; flex-wrap: wrap; gap: 20px; margin: 10px 0; }
+.link-card img { border: none; border-radius: 12px; height: auto; width: 240px; }
+.link-card p { flex: 1 1 250px; margin: 10px 0; }
+.link-card a:hover img { box-shadow: 0 0 0 3px #e0a458; }
+
+/* ---------- Видео ---------- */
+.video-block { margin-bottom: 30px; }
+.video-player { background: #000; border-radius: 8px; max-width: 100%; width: 640px; }
+
+/* ---------- Формы ---------- */
+.form-control:focus { border-color: #e0a458; box-shadow: 0 0 6px rgba(224,164,88,.6); }
+form ul { list-style: none; padding-left: 0; }
+form label { font-weight: bold; }
+form ul label, form div[id^="id_"] label { font-weight: normal; }
+.helptext { color: #8a6a4f; display: block; font-size: 13px; }
+
+/* ---------- Подвал ---------- */
+footer p { color: #6b4a33; }
+
+/* приветствие авторизованного пользователя в шапке */
+#logoutForm .navbar-brand { font-size: 14px; height: auto; padding: 15px 8px; }
+@media (min-width: 768px) and (max-width: 991px) {
+    #logoutForm .navbar-brand { font-size: 12px; padding: 15px 5px; }
+}
+#logoutForm ul.navbar-right { margin-right: 0; }   /* форма уже имеет отрицательный отступ */
